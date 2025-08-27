@@ -7,8 +7,9 @@ export default function Pauser() {
 
         <ul className="slide__descript mt-4">
             <span>
-                <li className="pause__time">Første pause er kl. 9.40</li>
-                <li className="pause__time">Frokostpausen er kl. 11.30</li>
+                <li className="pause__time">Formiddagspause: Kl. 9:40</li>
+                <li className="pause__time">Frokostpausen: Kl. 11:30</li>
+                <li className="pause__time">Eftermiddagspause: Kl. 13:30</li>
             </span>
         </ul>
          <img
