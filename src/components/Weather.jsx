@@ -57,7 +57,7 @@ function WeeklyWeather() {
       <ul className="weather__list">
         {weather.map((day) => (
           <li className="weather__day" key={day.date}>
-            <strong>
+            <strong className="capitalize">
               {new Date(day.date).toLocaleDateString("da-DK", {
                 weekday: "long",
               })}
