@@ -9,7 +9,7 @@ function WeeklyWeather() {
     async function fetchForecast() {
       try {
         const res = await fetch(
-          "https://api.weatherapi.com/v1/forecast.json?key=67c4f28caf7044378e8113418251908&q=Roskilde,Denmark&days=14&lang=da"
+          "https://api.weatherapi.com/v1/forecast.json?key=67c4f28caf7044378e8113418251908&q=Roskilde,Denmark&days=14&lang=da",
         );
         if (!res.ok) throw new Error("Kunne ikke hente vejrudsigten");
         const data = await res.json();
@@ -26,33 +26,31 @@ function WeeklyWeather() {
   if (!forecast) return <p>Indlæser vejrudsigten...</p>;
 
   const weather = forecast.forecast.forecastday.filter((day) => {
-    const dow = new Date(day.date).getDay()
+    const dow = new Date(day.date).getDay();
 
     console.log(dow);
 
-    return dow >= 0 && dow <= 7
-  })
+    return dow >= 0 && dow <= 7;
+  });
 
   // Take today's forecast (first item in filtered weekdays)
-  const today = weather[0]
-  const t = today.day.condition.text.toLowerCase()
+  const today = weather[0];
+  const t = today.day.condition.text.toLowerCase();
 
-  let backgroundIcon = null
-  if (t.includes("regn")) backgroundIcon = "RAIN"
-  else if (t.includes("klar")) backgroundIcon = "CLEAR_DAY"
+  let backgroundIcon = null;
+  if (t.includes("regn")) backgroundIcon = "RAIN";
+  else if (t.includes("klar")) backgroundIcon = "CLEAR_DAY";
   else if (t.includes("let") && t.includes("skyet"))
-    backgroundIcon = "PARTLY_CLOUDY_DAY"
-  else if (t.includes("skyet")) backgroundIcon = "CLOUDY"
-  else if (t.includes("blæs")) backgroundIcon = "WIND"
-  else if (t.includes("tåge")) backgroundIcon = "FOG"
-  else if (t.includes("sne")) backgroundIcon = "SNOW"
+    backgroundIcon = "PARTLY_CLOUDY_DAY";
+  else if (t.includes("skyet")) backgroundIcon = "CLOUDY";
+  else if (t.includes("blæs")) backgroundIcon = "WIND";
+  else if (t.includes("tåge")) backgroundIcon = "FOG";
+  else if (t.includes("sne")) backgroundIcon = "SNOW";
 
   return (
     <>
       {/* Background shown ONCE, based on today's weather */}
-      {backgroundIcon && (
-        <AnimatedBackground icon={backgroundIcon}  />
-      )}
+      {backgroundIcon && <AnimatedBackground icon={backgroundIcon} />}
 
       <ul className="weather__list">
         {weather.map((day) => (
@@ -72,12 +70,7 @@ function WeeklyWeather() {
         ))}
       </ul>
     </>
-  )
+  );
 }
 
-
-export default WeeklyWeather
-
-
-       
-     
+export default WeeklyWeather;
