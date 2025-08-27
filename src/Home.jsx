@@ -6,12 +6,12 @@ import "./App.css";
 import InfoCarousel from "./components/InfoCarousel";
 import { QueryClientProvider, QueryClient } from "@tanstack/react-query";
 import { persistQueryClient } from "@tanstack/react-query-persist-client";
-import { createSyncStoragePersister } from "@tanstack/query-sync-storage-persister";
+import { createAsyncStoragePersister } from "@tanstack/query-async-storage-persister";
 import { compress, decompress } from "lz-string";
 
 const threeHrs = 1000 * 60 * 60 * 3;
 
-const localStoragePersister = createSyncStoragePersister({
+const localStoragePersister = createAsyncStoragePersister({
   storage: window.localStorage, //saves fetch to local storage
   serialize: (data) => compress(JSON.stringify(data)), //compresses/decompresses to save space
   deserialize: (data) => JSON.parse(decompress(data)),
