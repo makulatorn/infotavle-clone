@@ -1,39 +1,33 @@
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import AnimatedBackground from "./AnimatedBackground";
 
+const threeHrs = 1000 * 60 * 60 * 3;
+
+async function fetchWeather() {
+  const res = await fetch(
+    "https://api.weatherapi.com/v1/forecast.json?key=67c4f28caf7044378e8113418251908&q=Roskilde,Denmark&days=14&lang=da",
+  );
+  if (!res.ok) throw new Error("Kunne ikke hente vejrudsigten");
+  return res.json();
+}
+
 function WeeklyWeather() {
-  const [forecast, setForecast] = useState(null);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    async function fetchForecast() {
-      try {
-        const res = await fetch(
-          "https://api.weatherapi.com/v1/forecast.json?key=67c4f28caf7044378e8113418251908&q=Roskilde,Denmark&days=14&lang=da",
-        );
-        if (!res.ok) throw new Error("Kunne ikke hente vejrudsigten");
-        const data = await res.json();
-        setForecast(data);
-      } catch (err) {
-        setError(err.message);
-      }
-    }
-
-    fetchForecast();
-  }, []);
-
-  if (error) return <p>Fejl: {error}</p>;
-  if (!forecast) return <p>Indlæser vejrudsigten...</p>;
-
-  const weather = forecast.forecast.forecastday.filter((day) => {
-    const dow = new Date(day.date).getDay();
-
-    console.log(dow);
-
-    return dow >= 0 && dow <= 7;
+  const {
+    data: forecast,
+    error,
+    isLoading,
+  } = useQuery({
+    queryKey: ["weeklyWeather", "roskilde"],
+    queryFn: fetchWeather,
+    staleTime: threeHrs, //data "fresh" for 3 hours
+    refetchInterval: threeHrs, //refetch after 3 hours
+    retry: 1, //retries to fetch 1 (one) time before throwing error
   });
 
-  // Take today's forecast (first item in filtered weekdays)
+  if (isLoading) return <p>Indlæser vejrudsigten...</p>;
+  if (error) return <p>Fejl: {error.message}</p>;
+
+  const weather = forecast.forecast.forecastday;
   const today = weather[0];
   const t = today.day.condition.text.toLowerCase();
 
