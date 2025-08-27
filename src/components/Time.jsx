@@ -29,7 +29,7 @@ function Time() {
   });
 
   return (
-    <time className="text-3xl font-semibold font-sans">{formattedTime}</time>
+    <time className="font-semibold font-sans">{formattedTime}</time>
   );
 }
 
