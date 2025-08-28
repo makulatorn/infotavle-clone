@@ -43,7 +43,6 @@ export default function Mediegrafiker() {
      useEffect(() => {
        fetch("10.64.2.55:3000/schedule", {
         headers: { 
-          "Content-Type": "application/json",
           Authorization: "4302iR5adrxeU3b5"},
        })
          .then((res) => res.json())
