@@ -38,7 +38,7 @@ export default function Eux() {
   const [slides, setSlides] = useState();
 
   useEffect(() => {
-fetch("10.64.2.55:3000/schedule", {
+fetch("localhost:3000/schedule", {
         headers: { 
           Authorization: "4302iR5adrxeU3b5"},
        })      .then((res) => res.json())
