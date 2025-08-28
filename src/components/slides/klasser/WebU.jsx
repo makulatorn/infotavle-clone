@@ -39,11 +39,11 @@ const getClassNameFactory = (map) => {
 export default function Webudvikler() {
 
    const [slides, setSlides] = useState();
-   
-     useEffect(() => {
-       fetch("https://10.64.199.48:3000/schedule", {
-        headers: { 
-          Authorization: "4302iR5adrxeU3b5"},
+   useEffect(() => {
+       fetch("https://10.64.2.55:3000/schedule", {
+           headers: {
+               Authorization: "4302iR5adrxeU3b5"
+           }
        })
          .then((res) => res.json())
          .then((data) => setSlides(data))

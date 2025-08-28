@@ -38,10 +38,12 @@ export default function Eux() {
   const [slides, setSlides] = useState();
 
   useEffect(() => {
-fetch("https://10.64.199.48:3000/schedule", {
-        headers: { 
-          Authorization: "4302iR5adrxeU3b5"},
-       })      .then((res) => res.json())
+fetch("https://10.64.2.55:3000/schedule", {
+        headers: {
+          Authorization: "4302iR5adrxeU3b5"
+        }
+      })
+      .then((res) => res.json())
       .then((data) => setSlides(data))
       .catch((err) => console.error("Error fetching data:", err));
   }, []);
