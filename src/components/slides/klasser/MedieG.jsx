@@ -41,7 +41,11 @@ export default function Mediegrafiker() {
    const [slides, setSlides] = useState();
    
      useEffect(() => {
-       fetch("/data/sampledata.json")
+       fetch("10.64.2.55:3000/schedule", {
+        headers: { 
+          "Content-Type": "application/json",
+          Authorization: "4302iR5adrxeU3b5"},
+       })
          .then((res) => res.json())
          .then((data) => setSlides(data))
          .catch((err) => console.error("Error fetching data:", err));
