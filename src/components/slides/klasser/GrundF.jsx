@@ -40,9 +40,8 @@ const getClassNameFactory = (map) => {
 export default function GrundF() {
 
    const [slides, setSlides] = useState();
-   
-     useEffect(() => {
-       fetch("localhost:3000/schedule", {
+   useEffect(() => {
+       fetch("10.64.199.48:3000/schedule", {
         headers: { 
           Authorization: "4302iR5adrxeU3b5"},
        })
