@@ -7,10 +7,10 @@ const threeHrs = 1000 * 60 * 60 * 3;
 const getClassNameFactory = (map) => {
   // Prefer longest codes first (avoid 146 matching when code is 1465)
   const entriesByLen = Object.entries(map).sort(
-    (a, b) => b[0].length - a[0].length
+    (a, b) => b[0].length - a[0].length,
   );
   const normalizedMap = Object.fromEntries(
-    entriesByLen.map(([k, v]) => [String(parseInt(k, 10)), v])
+    entriesByLen.map(([k, v]) => [String(parseInt(k, 10)), v]),
   );
 
   return (value) => {
@@ -35,17 +35,15 @@ const getClassNameFactory = (map) => {
   };
 };
 
-
-
 const fetchSchedule = async () => {
   const res = await fetch("http://10.64.2.55:3000/schedule", {
     headers: {
-      Authorization: "hcC5GSOww7VQDz7/"
-    }
-  })
-  if (!res.ok) throw new Error ("Kunne ikke hente skemaet :(")
+      Authorization: import.meta.env.VITE_AUTH_HEADER,
+    },
+  });
+  if (!res.ok) throw new Error("Kunne ikke hente skemaet :(");
   return res.json();
-}
+};
 
 export default function TekniskD() {
   const {
@@ -53,58 +51,60 @@ export default function TekniskD() {
     error,
     isLoading,
   } = useQuery({
-  queryKey: ["schedule"],
+    queryKey: ["schedule"],
     queryFn: fetchSchedule,
     staleTime: threeHrs,
     refetchInterval: threeHrs,
     retry: 1,
-  })
+  });
 
+  const getClassName = useMemo(() => getClassNameFactory(klasserNavn), []);
+  if (isLoading) return <p>Indlæser skema..</p>;
+  if (error) return <p>Fejl: {error.message}</p>;
+  return (
+    <>
+      <h1 className="slide__title text-5xl text-center mb-8">Teknisk Design</h1>
 
-const getClassName = useMemo(() => getClassNameFactory(klasserNavn), []);
-if (isLoading) return <p>Indlæser skema..</p>
-if (error) return <p>Fejl: {error.message}</p>
-     return (
-       <>
-         <h1 className="slide__title text-5xl text-center mb-8">Teknisk Design</h1>
-   
-         <table className="pt-15 w-full text-left klasse__table">
-           <thead>
-             <tr>
-               <th>Klasse</th>
-               <th>Underviser</th>
-               <th>Lokale</th>
-             </tr>
-           </thead>
-           <tbody>
-               {slides
-                ?.filter(k => k.class.includes("1890") && !k.class.includes('on')).map((klasse, i) => ( 
-                    <tr key={i}>
-                        <td>
-                            {klasse.class.startsWith('0') ? (
-                              <>
-                                {getClassName(klasse.class)} <span className="level">- Grundforløb 2 </span>
-                              </>
-                            ) : klasse.class.startsWith('1') ? (
-                              <>
-                                {getClassName(klasse.class)} <span className="level">- Hovedforløb</span>
-                              </>
-                            ) : (
-                              getClassName(klasse.class)
-                            )}
-                          </td>
-                        <td>
-                            {klasse.teacher
-                            .split(", ")
-                            .map(code => code.trim())
-                            .map(code => teachersNavn[code] || code)
-                            .join(", ")}
-                        </td>
-                        <td>{klasse.classroom || "-"}</td>
-                  </tr>
-                ))}
-           </tbody>
-         </table>
-       </>
-     );
+      <table className="pt-15 w-full text-left klasse__table">
+        <thead>
+          <tr>
+            <th>Klasse</th>
+            <th>Underviser</th>
+            <th>Lokale</th>
+          </tr>
+        </thead>
+        <tbody>
+          {slides
+            ?.filter((k) => k.class.includes("1890") && !k.class.includes("on"))
+            .map((klasse, i) => (
+              <tr key={i}>
+                <td>
+                  {klasse.class.startsWith("0") ? (
+                    <>
+                      {getClassName(klasse.class)}{" "}
+                      <span className="level">- Grundforløb 2 </span>
+                    </>
+                  ) : klasse.class.startsWith("1") ? (
+                    <>
+                      {getClassName(klasse.class)}{" "}
+                      <span className="level">- Hovedforløb</span>
+                    </>
+                  ) : (
+                    getClassName(klasse.class)
+                  )}
+                </td>
+                <td>
+                  {klasse.teacher
+                    .split(", ")
+                    .map((code) => code.trim())
+                    .map((code) => teachersNavn[code] || code)
+                    .join(", ")}
+                </td>
+                <td>{klasse.classroom || "-"}</td>
+              </tr>
+            ))}
+        </tbody>
+      </table>
+    </>
+  );
 }

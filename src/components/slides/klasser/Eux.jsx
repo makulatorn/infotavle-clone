@@ -7,10 +7,10 @@ const threeHrs = 1000 * 60 * 60 * 3;
 const getClassNameFactory = (map) => {
   // Prefer longest codes first (avoid 146 matching when code is 1465)
   const entriesByLen = Object.entries(map).sort(
-    (a, b) => b[0].length - a[0].length
+    (a, b) => b[0].length - a[0].length,
   );
   const normalizedMap = Object.fromEntries(
-    entriesByLen.map(([k, v]) => [String(parseInt(k, 10)), v])
+    entriesByLen.map(([k, v]) => [String(parseInt(k, 10)), v]),
   );
 
   return (value) => {
@@ -38,12 +38,12 @@ const getClassNameFactory = (map) => {
 const fetchSchedule = async () => {
   const res = await fetch("http://10.64.2.55:3000/schedule", {
     headers: {
-      Authorization: "hcC5GSOww7VQDz7/"
-    }
-  })
-  if (!res.ok) throw new Error ("Kunne ikke hente skemaet :(")
+      Authorization: import.meta.env.VITE_AUTH_HEADER,
+    },
+  });
+  if (!res.ok) throw new Error("Kunne ikke hente skemaet :(");
   return res.json();
-}
+};
 
 export default function Eux() {
   const {
@@ -51,19 +51,22 @@ export default function Eux() {
     error,
     isLoading,
   } = useQuery({
-  queryKey: ["schedule"],
+    queryKey: ["schedule"],
     queryFn: fetchSchedule,
     staleTime: threeHrs,
     refetchInterval: threeHrs,
     retry: 1,
-  })
-}
-const getClassName = useMemo(() => getClassNameFactory(klasserNavn), []);
-if (isLoading) return <p>Indlæser skema..</p>
-if (error) return <p>Fejl: {error.message}</p>
+  });
+
+  const getClassName = useMemo(() => getClassNameFactory(klasserNavn), []);
+  if (isLoading) return <p>Indlæser skema..</p>;
+  if (error) return <p>Fejl: {error.message}</p>;
   return (
     <>
-      <h1 className="slide__title text-5xl text-center mb-8"> Grundforløb EUX </h1>
+      <h1 className="slide__title text-5xl text-center mb-8">
+        {" "}
+        Grundforløb EUX{" "}
+      </h1>
 
       <table className="pt-15 w-full text-left klasse__table">
         <thead>
@@ -74,24 +77,31 @@ if (error) return <p>Fejl: {error.message}</p>
           </tr>
         </thead>
         <tbody>
-            {slides
-                ?.filter(k =>["1a", "1b", "1c", "1d", "1e"].some(code => k.class.includes(code)))
-                .map((klasse, i) => (
-                <tr key={i}>
-                    <td>EUX - {getClassName(klasserNavn[klasse.class] || klasse.class)}</td>
-                    <td>
-                    {klasse.teacher
-                        .split(",") // split into ["dow", " shl", " han"]
-                        .map(code => code.trim()) // remove spaces
-                        .map(code => teachersNavn[code] || code) // look up name or fallback
-                        .join(", ")} {/* join back into one string */}
-                    </td>
-                    <td>{klasse.classroom || "-"}</td>
-                </tr>
-                ))}
+          {slides
+            ?.filter((k) =>
+              ["1a", "1b", "1c", "1d", "1e"].some((code) =>
+                k.class.includes(code),
+              ),
+            )
+            .map((klasse, i) => (
+              <tr key={i}>
+                <td>
+                  EUX -{" "}
+                  {getClassName(klasserNavn[klasse.class] || klasse.class)}
+                </td>
+                <td>
+                  {klasse.teacher
+                    .split(",") // split into ["dow", " shl", " han"]
+                    .map((code) => code.trim()) // remove spaces
+                    .map((code) => teachersNavn[code] || code) // look up name or fallback
+                    .join(", ")}{" "}
+                  {/* join back into one string */}
+                </td>
+                <td>{klasse.classroom || "-"}</td>
+              </tr>
+            ))}
         </tbody>
       </table>
     </>
   );
 }
-
