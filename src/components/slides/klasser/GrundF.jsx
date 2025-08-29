@@ -1,8 +1,8 @@
-import { useState, useEffect, useMemo } from "react";
 import { klasserNavn, teachersNavn } from "../slides__components/NavnCodes";
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 
-
-
+const threeHrs = 1000 * 60 * 60 * 3;
 
 const getClassNameFactory = (map) => {
   // Prefer longest codes first (avoid 146 matching when code is 1465)
@@ -37,21 +37,32 @@ const getClassNameFactory = (map) => {
 
 
 
+const fetchSchedule = async () => {
+  const res = await fetch("http://10.64.2.55:3000/schedule", {
+    headers: {
+      Authorization: "hcC5GSOww7VQDz7/"
+    }
+  })
+  if (!res.ok) throw new Error ("Kunne ikke hente skemaet :(")
+  return res.json();
+}
 export default function GrundF() {
+  const {
+    data: slides,
+    error,
+    isLoading,
+  } = useQuery({
+  queryKey: ["schedule"],
+    queryFn: fetchSchedule,
+    staleTime: threeHrs,
+    refetchInterval: threeHrs,
+    retry: 1,
+  })
 
-   const [slides, setSlides] = useState();
-   useEffect(() => {
-       fetch("http://10.64.2.55:3000/schedule", {
-        headers: { 
-          Authorization: "4302iR5adrxeU3b5"},
-       })
-         .then((res) => res.json())
-         .then((data) => setSlides(data))
-         .catch((err) => console.error("Error fetching data:", err));
-     }, []);
 
-       const getClassName = useMemo(() => getClassNameFactory(klasserNavn), []);
-   
+const getClassName = useMemo(() => getClassNameFactory(klasserNavn), []);
+if (isLoading) return <p>Indlæser skema..</p>
+if (error) return <p>Fejl: {error.message}</p>
      return (
        <>
          <h1 className="slide__title text-5xl text-center mb-8">Grundforløb 1</h1>
