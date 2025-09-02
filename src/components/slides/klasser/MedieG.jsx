@@ -78,7 +78,19 @@ export default function Mediegrafiker() {
             ?.filter((k) => k.class.includes("1525"))
             .map((klasse, i) => (
               <tr key={i}>
-                <td>{getClassName(klasse.class)}</td>
+                 <td>
+                  {klasse.class.startsWith("0") ? (
+                    <>
+                      {getClassName(klasse.class)} <span>- Grundforløb 2 </span>
+                    </>
+                  ) : klasse.class.startsWith("1") ? (
+                    <>
+                      {getClassName(klasse.class)} <span>- Hovedforløb</span>
+                    </>
+                  ) : (
+                    getClassName(klasse.class)
+                  )}
+                </td>
                 <td>
                   {klasse.teacher
                     .split(", ")
