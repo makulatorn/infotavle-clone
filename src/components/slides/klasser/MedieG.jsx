@@ -1,23 +1,35 @@
-
 import { GetKlasser } from "../../../assets/api";
-import { teachersNavn, klasserNavn, getClassNameFactory } from "../slides__components/NavnCodes";
-import { useState, useEffect, useMemo } from "react";
+import {
+  teachersNavn,
+  klasserNavn,
+  getClassNameFactory,
+} from "../slides__components/NavnCodes";
+import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
+
+const threeHrs = 1000 * 60 * 60 * 3;
 
 export default function MedieG() {
-
-       const [slides, setSlides] = useState([]);
-
-  useEffect(() => {
-    GetKlasser()
-      .then((data) => setSlides(data))
-      .catch((err) => console.error(err));
-  }, []);
+  const {
+    data: slides,
+    error,
+    isLoading,
+  } = useQuery({
+    queryKey: ["schedule"],
+    queryFn: GetKlasser,
+    staleTime: threeHrs,
+    refetchInterval: threeHrs,
+    retry: 1,
+  });
 
   const getClassName = useMemo(() => getClassNameFactory(klasserNavn), []);
-  
-    return (
-        <>
-      <h1 className="slide__title text-5xl text-center mb-8">Mediegrafiker </h1>
+
+  if (isLoading) return <p>Indlæser skema..</p>;
+  if (error) return <p>Fejl: {error.message}</p>;
+
+  return (
+    <>
+      <h1 className="slide__title text-5xl text-center mb-8">Mediegrafiker</h1>
 
       <table className="pt-15 w-full text-left klasse__table">
         <thead>
@@ -32,27 +44,17 @@ export default function MedieG() {
             ?.filter((k) => k.class.includes("1525"))
             .map((klasse, i) => (
               <tr key={i}>
-                 <td>
+                <td>
                   {klasse.class.startsWith("0") ? (
-                    <>
-                     <span> Grundforløb 2 </span>
-                    </>
+                    <span>Grundforløb 2</span>
                   ) : klasse.class.startsWith("1") ? (
-                    <>
-                     <span>- Hovedforløb 1</span>
-                    </>
+                    <span>- Hovedforløb 1</span>
                   ) : klasse.class.startsWith("2") ? (
-                    <>
-                     <span>- Hovedforløb 2</span>
-                    </>
+                    <span>- Hovedforløb 2</span>
                   ) : klasse.class.startsWith("3") ? (
-                    <>
-                     <span>- Hovedforløb 3</span>
-                    </>
+                    <span>- Hovedforløb 3</span>
                   ) : klasse.class.startsWith("4") ? (
-                    <>
-                     <span>- Hovedforløb 4</span>
-                    </>
+                    <span>- Hovedforløb 4</span>
                   ) : (
                     getClassName(klasse.class)
                   )}
@@ -69,10 +71,6 @@ export default function MedieG() {
             ))}
         </tbody>
       </table>
-</>
-    )
+    </>
+  );
 }
-
-
-
-
