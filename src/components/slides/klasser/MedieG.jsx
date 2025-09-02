@@ -1,68 +1,22 @@
-import { klasserNavn, teachersNavn } from "../slides__components/NavnCodes";
-import { useMemo } from "react";
-import { useQuery } from "@tanstack/react-query";
 
-const threeHrs = 1000 * 60 * 60 * 3;
+import { GetKlasser } from "../../../assets/api";
+import { teachersNavn, klasserNavn, getClassNameFactory } from "../slides__components/NavnCodes";
+import { useState, useEffect, useMemo } from "react";
 
-const getClassNameFactory = (map) => {
-  // Prefer longest codes first (avoid 146 matching when code is 1465)
-  const entriesByLen = Object.entries(map).sort(
-    (a, b) => b[0].length - a[0].length,
-  );
-  const normalizedMap = Object.fromEntries(
-    entriesByLen.map(([k, v]) => [String(parseInt(k, 10)), v]),
-  );
+export default function MedieG() {
 
-  return (value) => {
-    const str = String(value);
+       const [slides, setSlides] = useState([]);
 
-    // 1) exact match
-    if (map[str]) return map[str];
-
-    // 2) substring match (e.g. "1525-MG")
-    const sub = entriesByLen.find(([code]) => str.includes(code));
-    if (sub) return sub[1];
-
-    // 3) numeric-normalized match (handles leading zeros like "00329")
-    const digits = (str.match(/\d+/g) || []).join("");
-    if (digits) {
-      const norm = String(parseInt(digits, 10));
-      if (normalizedMap[norm]) return normalizedMap[norm];
-    }
-
-    // fallback: show original
-    return str;
-  };
-};
-
-const fetchSchedule = async () => {
-  const res = await fetch("http://10.64.2.55:3000/schedule", {
-    headers: {
-      Authorization: import.meta.env.VITE_AUTH_HEADER,
-    },
-  });
-  if (!res.ok) throw new Error("Kunne ikke hente skemaet :(");
-  return res.json();
-};
-export default function Mediegrafiker() {
-  const {
-    data: slides,
-    error,
-    isLoading,
-  } = useQuery({
-    queryKey: ["schedule"],
-    queryFn: fetchSchedule,
-    staleTime: threeHrs,
-    refetchInterval: threeHrs,
-    retry: 1,
-  });
+  useEffect(() => {
+    GetKlasser()
+      .then((data) => setSlides(data))
+      .catch((err) => console.error(err));
+  }, []);
 
   const getClassName = useMemo(() => getClassNameFactory(klasserNavn), []);
-  if (isLoading) return <p>Indlæser skema..</p>;
-  if (error) return <p>Fejl: {error.message}</p>;
-
-  return (
-    <>
+  
+    return (
+        <>
       <h1 className="slide__title text-5xl text-center mb-8">Mediegrafiker </h1>
 
       <table className="pt-15 w-full text-left klasse__table">
@@ -81,11 +35,23 @@ export default function Mediegrafiker() {
                  <td>
                   {klasse.class.startsWith("0") ? (
                     <>
-                      {getClassName(klasse.class)} <span>- Grundforløb 2 </span>
+                     <span> Grundforløb 2 </span>
                     </>
                   ) : klasse.class.startsWith("1") ? (
                     <>
-                      {getClassName(klasse.class)} <span>- Hovedforløb</span>
+                     <span>- Hovedforløb 1</span>
+                    </>
+                  ) : klasse.class.startsWith("2") ? (
+                    <>
+                     <span>- Hovedforløb 2</span>
+                    </>
+                  ) : klasse.class.startsWith("3") ? (
+                    <>
+                     <span>- Hovedforløb 3</span>
+                    </>
+                  ) : klasse.class.startsWith("4") ? (
+                    <>
+                     <span>- Hovedforløb 4</span>
                     </>
                   ) : (
                     getClassName(klasse.class)
@@ -103,6 +69,52 @@ export default function Mediegrafiker() {
             ))}
         </tbody>
       </table>
-    </>
-  );
+</>
+    )
 }
+
+
+
+
+//  <>
+//       <h1 className="slide__title text-5xl text-center mb-8">Mediegrafiker </h1>
+
+//       <table className="pt-15 w-full text-left klasse__table">
+//         <thead>
+//           <tr>
+//             <th>Klasse</th>
+//             <th>Underviser</th>
+//             <th>Lokale</th>
+//           </tr>
+//         </thead>
+//         <tbody>
+//           {slides
+//             ?.filter((k) => k.class.includes("1525"))
+//             .map((klasse, i) => (
+//               <tr key={i}>
+//                  <td>
+//                   {klasse.class.startsWith("0") ? (
+//                     <>
+//                      <span>- Grundforløb 2 </span>
+//                     </>
+//                   ) : klasse.class.startsWith("1") ? (
+//                     <>
+//                       {getClassName(klasse.class)} <span>- Hovedforløb</span>
+//                     </>
+//                   ) : (
+//                     getClassName(klasse.class)
+//                   )}
+//                 </td>
+//                 <td>
+//                   {klasse.teacher
+//                     .split(", ")
+//                     .map((code) => code.trim())
+//                     .map((code) => teachersNavn[code] || code)
+//                     .join(", ")}
+//                 </td>
+//                 <td>{klasse.classroom || "-"}</td>
+//               </tr>
+//             ))}
+//         </tbody>
+//       </table>
+// </>

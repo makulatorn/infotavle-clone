@@ -28,7 +28,7 @@ body {
   font-size: 1.5rem;
 }
 
-.weather__list{
+.weather__list {
   display: grid;
   grid-template-rows: repeat(5, 1fr);
   position: relative;
@@ -41,9 +41,9 @@ body {
 .animated__background {
   position: absolute;
   top: 30%;
-   z-index: 2;
-   right: 02%;
-   opacity: 0.2;
+  z-index: 2;
+  right: 02%;
+  opacity: 0.2;
 }
 
 .weather__list li {
@@ -68,17 +68,14 @@ body {
   overflow: hidden;
 }
 
-
-
-.slide__pauser{
+.slide__pauser {
   margin-block-start: 2rem;
   display: flex;
   align-items: center;
   gap: 8rem;
-  
 }
 
-.pause__time{
+.pause__time {
   font-size: 1.5rem;
 }
 
@@ -121,7 +118,7 @@ body {
   width: 45rem;
 }
 
-.klasse__table th{
+.klasse__table th {
   font-size: 1.5rem;
   padding-block: 1rem;
 }
