@@ -11,32 +11,28 @@ import GrundF from "./slides/klasser/GrundF";
 
 const variants = {
   enter: (direction) => ({
-    x: direction > 0 ? 300 : -300,
-    opacity: 0,
-  }),
-  center: {
-    x: 0,
-    opacity: 1,
+    x: direction > 0 ? 300 : -300, opacity: 0, }), // if the direction is greater than 0, move to the right
+  center: {x: 0, opacity: 1,
   },
   exit: (direction) => ({
-    x: direction > 0 ? -300 : 300,
-    opacity: 0,
+    x: direction > 0 ? -300 : 300, opacity: 0, // if the direction is greater than 0, move to the left
   }),
 };
 
 const InfoCarousel = () => {
   const slides = [<Welcome />, <GrundF />, <WebU />, <MedieG />, <TekniskD />, <Pauser />];
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [direction, setDirection] = useState(1);
+  const [direction, setDirection] = useState(1); // here we are setting the direccion as a default to the right !!
 
   useEffect(() => {
     const interval = setInterval(() => {
       setDirection(1); // always forward
-      setCurrentIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+      setCurrentIndex((prev) => (prev === slides.length - 1 ? 0 : prev + 1)) // this for the carousel start again, and again 
     }, 11000);
 
-    return () => clearInterval(interval);
-  }, [slides.length]);
+    return () => clearInterval(interval);// this a clean up !!!!
+  }, [slides.length]); // here we are using slides.length as a dependency and 
+  // the effect will render everytime the carousel has change all slides .
 
   return (
     <AnimatePresence mode="wait" custom={direction}>

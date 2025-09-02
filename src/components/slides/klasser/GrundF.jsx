@@ -70,7 +70,7 @@ export default function GrundF() {
                     !["J", "D", "C", "Q"].some((letter) =>
                         k.classroom?.includes(letter)
                     ) &&
-                    !k.class.includes("pte") // 👈 filter only those with "pte" in class
+                    !k.class.includes("pte") // filter only those with "pte" in class
                 )
                 .map((klasse, i) => (
                     <tr key={i}>
