@@ -1,11 +1,9 @@
-
 export const klasserNavn = {
-"1525": "Mediegrafiker",
-  "1465": "Webudvikler",
-  "1890": "Teknisk Design",
-  "c3d" : 'Det Digitale Design',
+  1525: "Mediegrafiker",
+  1465: "Webudvikler",
+  1890: "Teknisk Design",
+  c3d: "Det Digitale Design",
 };
-
 
 export const teachersNavn = {
   be: "Brian",
@@ -34,16 +32,16 @@ export const teachersNavn = {
   olp: "Ole",
   clu: "Carsten",
   cch: "Chris",
-  pel:"Peter",
-  phl:"Peter",
-  tan:"Tanja",
-  sw:"--",
-  ram:"--",
+  pel: "Peter",
+  phl: "Peter",
+  tan: "Tanja",
+  sw: "--",
+  ram: "--",
   anis: "Anita",
   amd: "Amel",
-  btk:"Brian", 
+  btk: "Brian",
   nha: "Niels",
   ridy: "Rika",
-  jln: "???"
-
+  jln: "???",
+  chne: "Christina",
 };
