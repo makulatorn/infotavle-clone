@@ -8,7 +8,6 @@ import MedieG from "./slides/klasser/MedieG";
 import TekniskD from "./slides/klasser/TekniskD";
 import GrundF from "./slides/klasser/GrundF";
 
-
 const variants = {
   enter: (direction) => ({
     x: direction > 0 ? 300 : -300, opacity: 0, }), // if the direction is greater than 0, move to the right
@@ -20,7 +19,14 @@ const variants = {
 };
 
 const InfoCarousel = () => {
-  const slides = [<Welcome />, <GrundF />, <WebU />, <MedieG />, <TekniskD />, <Pauser />];
+  const slides = [
+    <Welcome />,
+    <GrundF />,
+    <WebU />,
+    <MedieG />,
+    <TekniskD />,
+    <Pauser />,
+  ];
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(1); // here we are setting the direccion as a default to the right !!
 
@@ -53,4 +59,3 @@ const InfoCarousel = () => {
 };
 
 export default InfoCarousel;
-

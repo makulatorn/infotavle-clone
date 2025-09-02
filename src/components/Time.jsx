@@ -29,8 +29,8 @@ function Time() {
   })
 
   return (
-    <time className="text-3xl font-semibold font-mono">{formattedTime}</time>
-  )
+    <time className="font-semibold ">{formattedTime}</time>
+  );
 }
 
 export default Time;

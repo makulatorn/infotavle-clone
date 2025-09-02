@@ -41,6 +41,9 @@ export const teachersNavn = {
   ram:"--",
   anis: "Anita",
   amd: "Amel",
-  btk:"Brian"
+  btk:"Brian", 
+  nha: "Niels",
+  ridy: "Rika",
+  jln: "???"
 
 };
