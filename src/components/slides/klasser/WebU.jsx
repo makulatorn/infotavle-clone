@@ -47,11 +47,11 @@ export default function WebU() {
                 <td>
                   {klasse.class.startsWith("0") ? (
                     <>
-                      {getClassName(klasse.class)} <span>- Grundforløb 2 </span>
+                      WU{klasse.class.slice(-2)} <span>- Grundforløb 2 </span>
                     </>
                   ) : klasse.class.startsWith("1") ? (
                     <>
-                      {getClassName(klasse.class)} <span>- Hovedforløb</span>
+                     WU{klasse.class.slice(-2)} <span>- Hovedforløb</span>
                     </>
                   ) : (
                     getClassName(klasse.class)
