@@ -1,3 +1,7 @@
+# CLONE OF A SCHOOL PROJECT 
+It's set to private so the fork doesn't show up
+Cloned to prove I did actually work on this and contributed tons and tons
+
 # Roskilde tekniske skole infotavle 
 Simpel info tavle der viser:
 - Velkomst 
