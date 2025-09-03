@@ -48,11 +48,11 @@ export default function MedieG() {
                   {klasse.class.startsWith("0") ? (
                     <span>Grundforløb 2</span>
                   ) : klasse.class.startsWith("1") ? (
-                    <span>- Hovedforløb 1</span>
+                    <span>MG{klasse.class.slice(-2)} - Hovedforløb 1</span>
                   ) : klasse.class.startsWith("2") ? (
-                    <span>- Hovedforløb 2</span>
+                    <span>MG{klasse.class.slice(-2)} - Hovedforløb 2</span>
                   ) : klasse.class.startsWith("3") ? (
-                    <span>- Hovedforløb 3</span>
+                    <span>MG{klasse.class.slice(-2)} - Hovedforløb 3</span>
                   ) : klasse.class.startsWith("4") ? (
                     <span>- Hovedforløb 4</span>
                   ) : (
