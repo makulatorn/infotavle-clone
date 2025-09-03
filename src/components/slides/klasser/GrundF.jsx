@@ -56,7 +56,7 @@ export default function GrundF() {
                     klasse.class.endsWith(eux),
                   ) ? (
                     <>
-                      {klasse.class} <span> - EUX</span>
+                      Hold {klasse.class.slice(-2)} <span> - EUX</span>
                     </>
                   ) : (
                     getClassName(klasse.class)
