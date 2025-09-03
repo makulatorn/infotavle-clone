@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import AnimatedBackground from "./AnimatedBackground";
 
-const threeHrs = 1000 * 60 * 60 * 3;
+const thirtyMins = 1000 * 60 * 30;
 
 async function fetchWeather() {
   const res = await fetch(
@@ -19,8 +19,8 @@ function WeeklyWeather() {
   } = useQuery({
     queryKey: ["weeklyWeather", "roskilde"],
     queryFn: fetchWeather,
-    staleTime: threeHrs, //data "fresh" for 3 hours
-    refetchInterval: threeHrs, //refetch after 3 hours
+    staleTime: thirtyMins, //data "fresh" for 30 mins
+    refetchInterval: thirtyMins, //refetch after 30 mins
     retry: 1, //retries to fetch 1 (one) time before throwing error
   });
 
