@@ -7,7 +7,7 @@ import {
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 
-const threeHrs = 1000 * 60 * 60 * 3;
+const oneHr = 1000 * 60 * 60;
 
 export default function WebU() {
   const {
@@ -17,8 +17,8 @@ export default function WebU() {
   } = useQuery({
     queryKey: ["schedule"],
     queryFn: GetKlasser,
-    staleTime: threeHrs,
-    refetchInterval: threeHrs,
+    staleTime: oneHr,
+    refetchInterval: oneHr,
     retry: 1,
   });
 
@@ -51,7 +51,7 @@ export default function WebU() {
                     </>
                   ) : klasse.class.startsWith("1") ? (
                     <>
-                     WU{klasse.class.slice(-2)} <span>- Hovedforløb</span>
+                      WU{klasse.class.slice(-2)} <span>- Hovedforløb</span>
                     </>
                   ) : (
                     getClassName(klasse.class)

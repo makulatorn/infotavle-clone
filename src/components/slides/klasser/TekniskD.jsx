@@ -2,7 +2,7 @@ import { GetKlasser } from "../../../assets/api";
 import { teachersNavn } from "../slides__components/NavnCodes";
 import { useQuery } from "@tanstack/react-query";
 
-const threeHrs = 1000 * 60 * 60 * 3;
+const oneHr = 1000 * 60 * 60;
 
 export default function TekniskD() {
   const {
@@ -12,8 +12,8 @@ export default function TekniskD() {
   } = useQuery({
     queryKey: ["schedule"],
     queryFn: GetKlasser,
-    staleTime: threeHrs,
-    refetchInterval: threeHrs,
+    staleTime: oneHr,
+    refetchInterval: oneHr,
     retry: 1,
   });
 
@@ -105,4 +105,3 @@ export default function TekniskD() {
     </>
   );
 }
-
