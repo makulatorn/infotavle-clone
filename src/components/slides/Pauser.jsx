@@ -10,11 +10,7 @@ export default function Pauser() {
             <li className="pause__time">Eftermiddagspause: Kl. 13:30</li>
           </span>
         </ul>
-        <img
-          className="mappy"
-          src="./Layer_2.svg"
-          alt="map of canteen and more"
-        />
+        <img className="mappy" src="./map.svg" alt="map of canteen and more" />
       </section>
     </>
   );
